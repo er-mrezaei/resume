@@ -1,15 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohsen Rezaei - Backend Developer</title>
+    <title>Mohsen Rezaei - Senior Backend Engineer &amp; Tech Lead</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-<div class="language-toggle">
-    <button id="langToggle" onclick="toggleLanguage()">
+<div class="floating-actions">
+    <button id="printBtn" class="action-btn secondary" onclick="window.print()" title="Print / Save as 1-Page PDF">
+        <i class="fas fa-file-pdf"></i>
+        <span data-en="Save PDF" data-fa="ذخیره PDF">Save PDF</span>
+    </button>
+    <button id="langToggle" class="action-btn primary" onclick="toggleLanguage()">
         <i class="fas fa-language"></i>
         <span id="langText">فارسی</span>
     </button>
@@ -19,12 +26,12 @@
     <aside class="sidebar">
         <div class="profile">
             <div class="avatar">
-                <img src="avatar.png" alt="Mohsen Rezaei" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <i class="fas fa-user" style="display: none;"></i>
+                <img src="avatar.jpg" alt="Mohsen Rezaei" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <span class="avatar-fallback" style="display: none;">MR</span>
             </div>
-            <h1>Mohsen Rezaei</h1>
-            <p class="title" data-en="Backend Developer" data-fa="توسعه‌دهنده بک‌اند">Backend Developer</p>
-            <p class="subtitle" data-en="Java & Spring Boot" data-fa="جاوا و اسپرینگ بوت">Java & Spring Boot</p>
+            <h1 data-en="Mohsen Rezaei" data-fa="محسن رضایی">Mohsen Rezaei</h1>
+            <p class="title" data-en="Senior Backend Engineer &amp; Tech Lead" data-fa="مهندس ارشد بک‌اند و تیم‌لید فنی">Senior Backend Engineer &amp; Tech Lead</p>
+            <p class="subtitle" data-en="Architecture • Java • Kotlin • Spring" data-fa="معماری سیستم • جاوا • کاتلین • اسپرینگ">Architecture • Java • Kotlin • Spring</p>
         </div>
 
         <div class="online-resume">
@@ -33,12 +40,12 @@
             </div>
             <div class="resume-text">
                 <span class="resume-label" data-en="View Online Resume" data-fa="مشاهده رزومه آنلاین">View Online Resume</span>
-                <a href="https://er-mrezaei.github.io/resume" target="_blank" dir="ltr">er-mrezaei.github.io/resume</a>
+                <a href="https://er-mrezaei.github.io/resume" target="_blank" rel="noopener noreferrer" dir="ltr">er-mrezaei.github.io/resume</a>
             </div>
         </div>
 
         <section class="sidebar-section">
-            <h3><i class="fas fa-address-card"></i> <span data-en="Contact" data-fa="تماس">Contact</span></h3>
+            <h3><i class="fas fa-address-card"></i> <span data-en="Contact" data-fa="اطلاعات تماس">Contact</span></h3>
             <div class="contact-item">
                 <i class="fas fa-envelope"></i>
                 <a href="mailto:Er.mRezaei@gmail.com" dir="ltr">Er.mRezaei@gmail.com</a>
@@ -53,65 +60,72 @@
             </div>
             <div class="contact-item">
                 <i class="fab fa-github"></i>
-                <a href="https://github.com/mohsenr7596" target="_blank" dir="ltr">mohsenr7596</a>
+                <a href="https://github.com/mohsenr7596" target="_blank" rel="noopener noreferrer" dir="ltr">github.com/mohsenr7596</a>
             </div>
             <div class="contact-item">
                 <i class="fab fa-linkedin"></i>
-                <a href="https://linkedin.com/in/mohsenr7596" target="_blank" dir="ltr">mohsenr7596</a>
-            </div>
-            <div class="contact-item">
-                <i class="fas fa-calendar"></i>
-                <span data-en="Born: 1996" data-fa="متولد: ۱۳۷۵">Born: 1996</span>
+                <a href="https://linkedin.com/in/mohsenr7596" target="_blank" rel="noopener noreferrer" dir="ltr">linkedin.com/in/mohsenr7596</a>
             </div>
         </section>
 
         <section class="sidebar-section">
-            <h3><i class="fas fa-code"></i> <span data-en="Programming Skills" data-fa="مهارت‌های برنامه‌نویسی">Programming Skills</span></h3>
-            <div class="skill">
-                <span class="skill-name">Java</span>
-                <div class="skill-bar">
-                    <div class="skill-level" style="width: 95%;"></div>
-                </div>
-            </div>
-            <div class="skill">
-                <span class="skill-name">Spring Boot</span>
-                <div class="skill-bar">
-                    <div class="skill-level" style="width: 90%;"></div>
-                </div>
-            </div>
-            <div class="skill">
-                <span class="skill-name">Kotlin</span>
-                <div class="skill-bar">
-                    <div class="skill-level" style="width: 80%;"></div>
-                </div>
-            </div>
-            <div class="skill">
-                <span class="skill-name">SQL / PostgreSQL</span>
-                <div class="skill-bar">
-                    <div class="skill-level" style="width: 85%;"></div>
-                </div>
-            </div>
-            <div class="skill">
-                <span class="skill-name">Docker / DevOps</span>
-                <div class="skill-bar">
-                    <div class="skill-level" style="width: 75%;"></div>
-                </div>
-            </div>
+            <h3><i class="fas fa-code"></i> <span data-en="Core Competencies" data-fa="مهارت‌های کلیدی">Core Competencies</span></h3>
+            <ul class="competency-list">
+                <li class="competency-item">
+                    <span class="comp-name"><i class="fas fa-sitemap"></i> <span data-en="System Architecture &amp; Design" data-fa="طراحی و معماری کلان سیستم">System Architecture &amp; Design</span></span>
+                </li>
+                <li class="competency-item">
+                    <span class="comp-name"><i class="fas fa-users-cog"></i> <span data-en="Tech Leadership, Code Review &amp; Mentoring" data-fa="رهبری فنی، کد ریویو و منتورینگ">Tech Leadership, Code Review &amp; Mentoring</span></span>
+                </li>
+                <li class="competency-item">
+                    <span class="comp-name"><i class="fab fa-java"></i> <span dir="ltr">Java (7 – 25)</span></span>
+                </li>
+                <li class="competency-item">
+                    <span class="comp-name"><i class="fas fa-leaf"></i> <span dir="ltr">Spring Framework &amp; Boot (2 – 4)</span></span>
+                </li>
+                <li class="competency-item">
+                    <span class="comp-name"><i class="fas fa-code"></i> <span dir="ltr">Kotlin &amp; Reactive (WebFlux)</span></span>
+                </li>
+                <li class="competency-item">
+                    <span class="comp-name"><i class="fab fa-docker"></i> <span dir="ltr">Microservices, Docker &amp; CI/CD</span></span>
+                </li>
+            </ul>
         </section>
 
         <section class="sidebar-section">
-            <h3><i class="fas fa-tools"></i> <span data-en="Tech Stack" data-fa="فناوری‌ها">Tech Stack</span></h3>
+            <h3><i class="fas fa-database"></i> <span data-en="Databases &amp; Storage" data-fa="پایگاه‌داده‌ها و ذخیره‌سازی">Databases &amp; Storage</span></h3>
             <div class="tech-tags">
-                <span class="tag"><i class="fas fa-leaf"></i> Spring</span>
-                <span class="tag"><i class="fas fa-database"></i> Hibernate</span>
-                <span class="tag"><i class="fas fa-layer-group"></i> REST API</span>
-                <span class="tag"><i class="fas fa-network-wired"></i> Microservices</span>
-                <span class="tag"><i class="fas fa-server"></i> PostgreSQL</span>
-                <span class="tag"><i class="fas fa-memory"></i> Redis</span>
-                <span class="tag"><i class="fab fa-docker"></i> Docker</span>
+                <span class="tag db-tag"><i class="fas fa-server"></i> PostgreSQL</span>
+                <span class="tag db-tag"><i class="fas fa-leaf"></i> MongoDB</span>
+                <span class="tag db-tag"><i class="fas fa-memory"></i> Redis</span>
+                <span class="tag db-tag"><i class="fas fa-search"></i> Elasticsearch</span>
+                <span class="tag db-tag"><i class="fas fa-hdd"></i> MinIO (S3)</span>
+            </div>
+        </section>
+
+        <section class="sidebar-section">
+            <h3><i class="fas fa-layer-group"></i> <span data-en="Tech Stack &amp; Tools" data-fa="فناوری‌ها و ابزارها">Tech Stack &amp; Tools</span></h3>
+            <div class="tech-tags">
+                <span class="tag"><i class="fas fa-bolt"></i> GraalVM Native</span>
+                <span class="tag"><i class="fas fa-compass"></i> Consul Discovery</span>
+                <span class="tag"><i class="fas fa-project-diagram"></i> Camunda BPM</span>
+                <span class="tag"><i class="fas fa-paper-plane"></i> RabbitMQ</span>
+                <span class="tag"><i class="fas fa-file-invoice"></i> JasperReports</span>
+                <span class="tag"><i class="fas fa-cubes"></i> Hibernate / JPA</span>
+                <span class="tag"><i class="fas fa-route"></i> Flyway</span>
+                <span class="tag"><i class="fas fa-shield-alt"></i> Spring Security</span>
+                <span class="tag"><i class="fas fa-key"></i> Keycloak</span>
+                <span class="tag"><i class="fas fa-book"></i> SpringDoc / Swagger</span>
+                <span class="tag"><i class="fas fa-vial"></i> JUnit / Mockito</span>
+                <span class="tag"><i class="fas fa-box-open"></i> Testcontainers</span>
+                <span class="tag"><i class="fas fa-cubes"></i> Maven / Gradle</span>
+                <span class="tag"><i class="fas fa-check-double"></i> SonarQube / SonarLint</span>
+                <span class="tag"><i class="fas fa-bug"></i> Sentry</span>
+                <span class="tag"><i class="fas fa-chart-line"></i> ELK Stack</span>
+                <span class="tag"><i class="fab fa-git-alt"></i> Git</span>
                 <span class="tag"><i class="fab fa-gitlab"></i> GitLab CI/CD</span>
-                <span class="tag"><i class="fas fa-search"></i> Elasticsearch</span>
-                <span class="tag"><i class="fab fa-linux"></i> Linux</span>
+                <span class="tag"><i class="fas fa-terminal"></i> GitLab Runner</span>
+                <span class="tag"><i class="fas fa-wand-magic-sparkles"></i> AI-Assisted Dev</span>
             </div>
         </section>
 
@@ -119,7 +133,7 @@
             <h3><i class="fas fa-language"></i> <span data-en="Languages" data-fa="زبان‌ها">Languages</span></h3>
             <div class="language">
                 <span data-en="Persian" data-fa="فارسی">Persian</span>
-                <span class="level" data-en="Native" data-fa="مادری">Native</span>
+                <span class="level" data-en="Native" data-fa="زبان مادری">Native</span>
             </div>
             <div class="language">
                 <span data-en="English" data-fa="انگلیسی">English</span>
@@ -131,30 +145,66 @@
     <main class="main-content">
         <section class="section">
             <h2 class="section-title"><i class="fas fa-user-tie"></i> <span data-en="Professional Summary" data-fa="خلاصه حرفه‌ای">Professional Summary</span></h2>
-            <p class="summary-text" data-en="Experienced backend engineer with 9+ years specializing in Spring Boot microservices, database optimization, and real-time systems. Proven track record in designing scalable enterprise solutions with strong focus on reliability, security, and observability." data-fa="مهندس بک‌اند با بیش از ۹ سال تجربه تخصصی در میکروسرویس‌های اسپرینگ بوت، بهینه‌سازی پایگاه‌داده و سیستم‌های بلادرنگ. سابقه اثبات‌شده در طراحی راهکارهای مقیاس‌پذیر سازمانی با تمرکز قوی بر قابلیت اطمینان، امنیت و رصدپذیری.">
-                Experienced backend engineer with 9+ years specializing in Spring Boot microservices, database optimization, and real-time systems. Proven track record in designing scalable enterprise solutions with strong focus on reliability, security, and observability.
+            <p class="summary-text" data-en="Tech Lead &amp; Senior Backend Engineer with 9+ years of hands-on Java (7–25), Kotlin, and Spring (2–4) expertise—leading end-to-end system architecture, release governance, cross-functional task delegation (Frontend &amp; DevOps), code reviews, and developer mentoring. Proven track record architecting GraalVM Native microservices, Consul service discovery, Camunda BPM workflows, and real-time distributed systems, while integrating AI tooling into engineering workflows to amplify team velocity alongside strict static analysis and automated testing." data-fa="تیم‌لید فنی و مهندس ارشد بک‌اند با بیش از ۹ سال تجربه عملی در Java (7–25)، Kotlin و Spring (2–4)؛ مسلط به طراحی کلان معماری سیستم، تصمیم‌گیری فنی، مدیریت انتشار و نسخه‌گذاری، تقسیم و هماهنگی تسک‌ها با تیم‌های فرانت‌اند و دواپس، کد ریویو و منتورینگ برنامه‌نویسان. دارای سابقه اثبات‌شده در معماری میکروسرویس‌های GraalVM Native، سرویس دیسکاوری (Consul)، موتور فرایند Camunda BPM و سیستم‌های بلادرنگ؛ با بهره‌گیری هوشمندانه از ابزارهای AI برای ارتقای بهره‌وری در کنار کنترل کامل معماری، تست خودکار و تحلیل ایستا.">
+                Tech Lead &amp; Senior Backend Engineer with 9+ years of hands-on Java (7–25), Kotlin, and Spring (2–4) expertise—leading end-to-end system architecture, release governance, cross-functional task delegation (Frontend &amp; DevOps), code reviews, and developer mentoring. Proven track record architecting GraalVM Native microservices, Consul service discovery, Camunda BPM workflows, and real-time distributed systems, while integrating AI tooling into engineering workflows to amplify team velocity alongside strict static analysis and automated testing.
             </p>
         </section>
 
         <section class="section">
-            <h2 class="section-title"><i class="fas fa-briefcase"></i> <span data-en="Work Experience" data-fa="تجربه کاری">Work Experience</span></h2>
+            <h2 class="section-title"><i class="fas fa-briefcase"></i> <span data-en="Work Experience" data-fa="سوابق شغلی">Work Experience</span></h2>
 
-            <div class="timeline-item">
+            <div class="timeline-item is-current">
                 <div class="timeline-marker"></div>
                 <div class="timeline-content">
                     <div class="job-header">
                         <div>
-                            <h3 data-en="Java Backend Developer" data-fa="توسعه‌دهنده بک‌اند جاوا">Java Backend Developer</h3>
-                            <p class="company"><i class="fas fa-building"></i> <span data-en="Iranian Oil Association - Sakht Platform, Tehran" data-fa="انجمن نفت ایران - پلتفرم ساخت، تهران">Iranian Oil Association - Sakht Platform, Tehran</span></p>
+                            <div class="title-row">
+                                <h3 data-en="Tech Lead &amp; Senior Java Backend Developer" data-fa="تیم‌لید فنی و توسعه‌دهنده ارشد بک‌اند جاوا">Tech Lead &amp; Senior Java Backend Developer</h3>
+                                <span class="status-badge"><span class="pulse-dot"></span><span data-en="Current" data-fa="در حال همکاری">Current</span></span>
+                            </div>
+                            <p class="company"><i class="fas fa-building"></i> <span data-en="Iranian Oil Association, Tehran" data-fa="انجمن نفت ایران، تهران">Iranian Oil Association, Tehran</span></p>
                         </div>
                         <span class="duration"><i class="far fa-calendar-alt"></i> <span data-en="2024 – Present" data-fa="۱۴۰۳ – اکنون">2024 – Present</span></span>
                     </div>
-                    <ul class="job-details">
-                        <li><i class="fas fa-check-circle"></i> <span data-en="Developing and maintaining a Spring Boot microservices platform with 6 core and 4 supporting services for construction management workflows" data-fa="توسعه و نگهداری پلتفرم میکروسرویس اسپرینگ بوت با ۶ سرویس اصلی و ۴ سرویس پشتیبان برای گردش‌کار مدیریت ساخت‌وساز">Developing and maintaining a Spring Boot microservices platform with 6 core and 4 supporting services for construction management workflows</span></li>
-                        <li><i class="fas fa-check-circle"></i> <span data-en="Architected secure authentication system, integrated Sepidar financial platform API, and implemented asynchronous messaging using message broker for improved system decoupling" data-fa="طراحی سیستم احراز هویت امن، یکپارچه‌سازی API پلتفرم مالی سپیدار، و پیاده‌سازی پیام‌رسانی ناهمگام با message broker برای جداسازی بهتر سیستم">Architected secure authentication system, integrated Sepidar financial platform API, and implemented asynchronous messaging using message broker for improved system decoupling</span></li>
-                        <li><i class="fas fa-check-circle"></i> <span data-en="Enhanced system observability and reliability with Sentry for error tracking, ELK stack for centralized log management, Redis for caching, and PostgreSQL database optimization" data-fa="بهبود رصدپذیری و قابلیت اطمینان سیستم با Sentry برای ردیابی خطا، ELK برای مدیریت متمرکز لاگ، Redis برای کش و بهینه‌سازی پایگاه‌داده PostgreSQL">Enhanced system observability and reliability with Sentry for error tracking, ELK stack for centralized log management, Redis for caching, and PostgreSQL database optimization</span></li>
-                        <li><i class="fas fa-check-circle"></i> <span data-en="Managed fully Dockerized deployment pipeline with GitLab CI/CD and GitLab Runner for automated testing and continuous delivery" data-fa="مدیریت خط لوله استقرار کامل داکرایز شده با GitLab CI/CD و GitLab Runner برای تست خودکار و تحویل مستمر">Managed fully Dockerized deployment pipeline with GitLab CI/CD and GitLab Runner for automated testing and continuous delivery</span></li>
-                    </ul>
+
+                    <div class="subproject-block">
+                        <div class="subproject-header">
+                            <span class="subproject-title"><i class="fas fa-cubes"></i> <span data-en="IPIQ Platform (Subsystems: IPIAB, IPICB, IPIEX)" data-fa="پلتفرم IPIQ (زیرسامانه‌های IPIAB، IPICB و IPIEX)">IPIQ Platform (Subsystems: IPIAB, IPICB, IPIEX)</span></span>
+                            <span class="subproject-stack" dir="ltr">Java 25 · Spring Boot 4 · GraalVM Native · Camunda</span>
+                        </div>
+                        <ul class="job-details">
+                            <li><i class="fas fa-check-circle"></i> <span data-en="Solely architected and implemented the IPIQ microservices platform from scratch on Java 25 &amp; Spring Boot 4 across IPIAB, IPICB, and IPIEX subsystems, integrating HashiCorp Consul service discovery and GraalVM Native Images for rapid startup and lean memory usage." data-fa="طراحی کلان معماری و پیاده‌سازی پلتفرم میکروسرویس IPIQ از صفر تا صد با Java 25 و Spring Boot 4 در سه زیرسامانه IPIAB، IPICB و IPIEX، با سرویس دیسکاوری HashiCorp Consul و بیلد نتیو GraalVM برای راه‌اندازی سریع و مصرف بهینه حافظه.">Solely architected and implemented the IPIQ microservices platform from scratch on Java 25 &amp; Spring Boot 4 across IPIAB, IPICB, and IPIEX subsystems, integrating HashiCorp Consul service discovery and GraalVM Native Images for rapid startup and lean memory usage.</span></li>
+                            <li><i class="fas fa-check-circle"></i> <span data-en="Directed cross-functional execution by breaking down and assigning tasks to Frontend &amp; DevOps teams, defining API contracts (SpringDoc/Swagger), conducting backend code reviews to resolve architectural defects, and mentoring teammates to grow team capability." data-fa="هدایت فنی اجرا از طریق تعریف و واگذاری تسک‌ها به تیم‌های فرانت‌اند و دواپس، تعیین قراردادهای API (SpringDoc/Swagger)، کد ریویوی بک‌اند جهت رفع ایرادات معماری و منتورینگ اعضای تیم برای ارتقای سطح فنی.">Directed cross-functional execution by breaking down and assigning tasks to Frontend &amp; DevOps teams, defining API contracts (SpringDoc/Swagger), conducting backend code reviews to resolve architectural defects, and mentoring teammates to grow team capability.</span></li>
+                            <li><i class="fas fa-check-circle"></i> <span data-en="Integrated Camunda BPMN workflows alongside a MongoDB-backed Dynamic Form Builder, and built enterprise modules including CRM, Ticketing, Official Correspondence, Multi-channel Notifications, immutable Event/Audit Logging, and JasperReports." data-fa="یکپارچه‌سازی موتور فرایند Camunda (BPMN) و فرم‌ساز داینامیک مبتنی بر MongoDB؛ و پیاده‌سازی ماژول‌های CRM، تیکتینگ، مکاتبات اداری، نوتیفیکیشن چندکاناله، Event/Audit Log و گزارش‌سازی JasperReports.">Integrated Camunda BPMN workflows alongside a MongoDB-backed Dynamic Form Builder, and built enterprise modules including CRM, Ticketing, Official Correspondence, Multi-channel Notifications, immutable Event/Audit Logging, and JasperReports.</span></li>
+                            <li><i class="fas fa-check-circle"></i> <span data-en="Secured SSO/RBAC with Keycloak &amp; Spring Security, enforced quality gates &amp; tests via SonarQube, SonarLint, JUnit, Mockito &amp; Testcontainers, and automated Dockerized GitLab CI/CD pipelines with PostgreSQL, Redis, ELK &amp; Sentry." data-fa="پیاده‌سازی SSO/RBAC با Keycloak و Spring Security، استقرار Quality Gate و تست با SonarQube، SonarLint، JUnit، Mockito و Testcontainers، و خودکارسازی Docker و GitLab CI/CD همراه با PostgreSQL، Redis، ELK و Sentry.">Secured SSO/RBAC with Keycloak &amp; Spring Security, enforced quality gates &amp; tests via SonarQube, SonarLint, JUnit, Mockito &amp; Testcontainers, and automated Dockerized GitLab CI/CD pipelines with PostgreSQL, Redis, ELK &amp; Sentry.</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="subproject-block">
+                        <div class="subproject-header">
+                            <span class="subproject-title"><i class="fas fa-hard-hat"></i> <span data-en="Sakht Platform (Construction Management)" data-fa="پلتفرم ساخت (مدیریت ساخت‌وساز)">Sakht Platform (Construction Management)</span></span>
+                            <span class="subproject-stack" dir="ltr">Java 21 · Spring Boot 3</span>
+                        </div>
+                        <ul class="job-details">
+                            <li><i class="fas fa-check-circle"></i> <span data-en="Developed and maintained a Java 21 &amp; Spring Boot 3 microservices platform (6 core &amp; 4 supporting services) for construction workflows with secure auth/RBAC and Sepidar financial API integration." data-fa="توسعه و نگهداری پلتفرم میکروسرویس با Java 21 و Spring Boot 3 (۶ سرویس اصلی و ۴ سرویس پشتیبان) برای گردش‌کار ساخت‌وساز همراه با احراز هویت امن/RBAC و یکپارچه‌سازی API مالی سپیدار.">Developed and maintained a Java 21 &amp; Spring Boot 3 microservices platform (6 core &amp; 4 supporting services) for construction workflows with secure auth/RBAC and Sepidar financial API integration.</span></li>
+                            <li><i class="fas fa-check-circle"></i> <span data-en="Implemented asynchronous messaging, Redis caching, PostgreSQL optimization, centralized logging/error tracking (ELK, Sentry), and Dockerized GitLab CI/CD pipelines." data-fa="پیاده‌سازی پیام‌رسانی ناهمگام، کش Redis، بهینه‌سازی PostgreSQL، لاگینگ و رصد خطا (ELK و Sentry) و پایپ‌لاین Docker در GitLab CI/CD.">Implemented asynchronous messaging, Redis caching, PostgreSQL optimization, centralized logging/error tracking (ELK, Sentry), and Dockerized GitLab CI/CD pipelines.</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="inline-tags">
+                        <span class="inline-tag">Java 25 / 21</span>
+                        <span class="inline-tag">Spring Boot 4 / 3</span>
+                        <span class="inline-tag">GraalVM Native</span>
+                        <span class="inline-tag">Consul Discovery</span>
+                        <span class="inline-tag">Camunda BPM</span>
+                        <span class="inline-tag">Dynamic Forms</span>
+                        <span class="inline-tag">JasperReports</span>
+                        <span class="inline-tag">Event Log</span>
+                        <span class="inline-tag">MongoDB</span>
+                        <span class="inline-tag">PostgreSQL</span>
+                        <span class="inline-tag">Redis</span>
+                        <span class="inline-tag">Docker &amp; GitLab CI</span>
+                    </div>
                 </div>
             </div>
 
@@ -164,12 +214,12 @@
                     <div class="job-header">
                         <div>
                             <h3 data-en="Java Developer" data-fa="توسعه‌دهنده جاوا">Java Developer</h3>
-                            <p class="company"><i class="fas fa-building"></i> <span data-en="Asta (Avan) - Helpedia Team, Tehran" data-fa="آستا (اوان) - تیم هلپدیا، تهران">Asta (Avan) - Helpedia Team, Tehran</span></p>
+                            <p class="company"><i class="fas fa-building"></i> <span data-en="Asta (Avan) — Helpedia Team, Tehran" data-fa="آستا (اوان) — تیم هلپدیا، تهران">Asta (Avan) — Helpedia Team, Tehran</span></p>
                         </div>
                         <span class="duration"><i class="far fa-calendar-alt"></i> <span data-en="2024" data-fa="۱۴۰۳">2024</span></span>
                     </div>
                     <ul class="job-details">
-                        <li><i class="fas fa-check-circle"></i> <span data-en="Backend development for Helpedia platform using Spring Boot 3 and Java 21 with RabbitMQ integration for improved system communication and reliability" data-fa="توسعه بک‌اند پلتفرم Helpedia با استفاده از Spring Boot 3 و Java 21 همراه با یکپارچه‌سازی RabbitMQ برای بهبود ارتباطات سیستم و قابلیت اطمینان">Backend development for Helpedia platform using Spring Boot 3 and Java 21 with RabbitMQ integration for improved system communication and reliability</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span data-en="Backend development for the Helpedia platform using Spring Boot 3 and Java 21 with RabbitMQ integration for reliable asynchronous service communication." data-fa="توسعه بک‌اند پلتفرم Helpedia با استفاده از Spring Boot 3 و Java 21 همراه با یکپارچه‌سازی RabbitMQ برای ارتباطات ناهمگام و پایدار میان سرویس‌ها.">Backend development for the Helpedia platform using Spring Boot 3 and Java 21 with RabbitMQ integration for reliable asynchronous service communication.</span></li>
                     </ul>
                 </div>
             </div>
@@ -185,8 +235,7 @@
                         <span class="duration"><i class="far fa-calendar-alt"></i> <span data-en="2022" data-fa="۱۴۰۱">2022</span></span>
                     </div>
                     <ul class="job-details">
-                        <li><i class="fas fa-check-circle"></i> <span data-en="Built scalable backend services for online supermarket delivery platform using Spring, Hibernate, and Spring Cloud microservices architecture" data-fa="ساخت سرویس‌های بک‌اند مقیاس‌پذیر برای پلتفرم تحویل سوپرمارکت آنلاین با استفاده از معماری میکروسرویس Spring، Hibernate و Spring Cloud">Built scalable backend services for online supermarket delivery platform using Spring, Hibernate, and Spring Cloud microservices architecture</span></li>
-                        <li><i class="fas fa-check-circle"></i> <span data-en="Implemented full-text search functionality with Elasticsearch and managed database migrations with Flyway across PostgreSQL and MongoDB" data-fa="پیاده‌سازی قابلیت جستجوی متنی کامل با Elasticsearch و مدیریت مهاجرت پایگاه‌داده با Flyway روی PostgreSQL و MongoDB">Implemented full-text search functionality with Elasticsearch and managed database migrations with Flyway across PostgreSQL and MongoDB</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span data-en="Built scalable backend services for an online supermarket delivery platform using Spring, Hibernate, and Spring Cloud microservices; implemented Elasticsearch full-text search and Flyway migrations across PostgreSQL and MongoDB." data-fa="ساخت سرویس‌های بک‌اند مقیاس‌پذیر برای پلتفرم تحویل سوپرمارکت آنلاین با Spring، Hibernate و Spring Cloud؛ پیاده‌سازی جستجوی متنی با Elasticsearch و مدیریت مهاجرت داده با Flyway روی PostgreSQL و MongoDB.">Built scalable backend services for an online supermarket delivery platform using Spring, Hibernate, and Spring Cloud microservices; implemented Elasticsearch full-text search and Flyway migrations across PostgreSQL and MongoDB.</span></li>
                     </ul>
                 </div>
             </div>
@@ -202,8 +251,7 @@
                         <span class="duration"><i class="far fa-calendar-alt"></i> <span data-en="2018" data-fa="۱۳۹۷">2018</span></span>
                     </div>
                     <ul class="job-details">
-                        <li><i class="fas fa-check-circle"></i> <span data-en="Developed backend features with Spring Boot, Hibernate, and Kotlin for government and municipality projects including Iran Doc (Ministry of Science) and Maknoma (Municipality)" data-fa="توسعه ویژگی‌های بک‌اند با Spring Boot، Hibernate و Kotlin برای پروژه‌های دولتی و شهرداری شامل ایران‌داک (وزارت علوم) و مکنوما (شهرداری)">Developed backend features with Spring Boot, Hibernate, and Kotlin for government and municipality projects including Iran Doc (Ministry of Science) and Maknoma (Municipality)</span></li>
-                        <li><i class="fas fa-check-circle"></i> <span data-en="Implemented reactive patterns using Spring WebFlux and Spring Cloud for large-scale distributed systems" data-fa="پیاده‌سازی الگوهای واکنش‌گرا با استفاده از Spring WebFlux و Spring Cloud برای سیستم‌های توزیع‌شده در مقیاس بزرگ">Implemented reactive patterns using Spring WebFlux and Spring Cloud for large-scale distributed systems</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span data-en="Developed reactive backend services with Kotlin, Spring Boot, WebFlux, Hibernate, and Spring Cloud for large-scale government &amp; municipality systems including IranDoc (Ministry of Science) and Maknoma." data-fa="توسعه سرویس‌های بک‌اند واکنش‌گرا با Kotlin، Spring Boot، WebFlux، Hibernate و Spring Cloud برای سامانه‌های دولتی و شهرداری شامل ایران‌داک (وزارت علوم) و مکنوما.">Developed reactive backend services with Kotlin, Spring Boot, WebFlux, Hibernate, and Spring Cloud for large-scale government &amp; municipality systems including IranDoc (Ministry of Science) and Maknoma.</span></li>
                     </ul>
                 </div>
             </div>
@@ -212,55 +260,80 @@
         <section class="section">
             <h2 class="section-title"><i class="fas fa-project-diagram"></i> <span data-en="Key Projects" data-fa="پروژه‌های کلیدی">Key Projects</span></h2>
 
-            <div class="project-card">
+            <div class="project-card is-current">
                 <div class="project-icon"><i class="fas fa-comments"></i></div>
                 <div class="project-info">
-                    <h3 data-en="Real-Time Chat Application for Government Organization" data-fa="برنامه چت بلادرنگ برای سازمان دولتی">Real-Time Chat Application for Government Organization</h3>
-                    <p class="project-tech"><i class="fas fa-calendar"></i> <span data-en="2024 – Present" data-fa="۱۴۰۳ – اکنون">2024 – Present</span> | <i class="fas fa-tags"></i> Kotlin, Spark Framework, Real-time Messaging</p>
-                    <p data-en="Internal messaging platform similar to Telegram with server-side message persistence and real-time delivery. Serving organizational users with secure, reliable communication infrastructure for daily operations." data-fa="پلتفرم پیام‌رسانی داخلی شبیه تلگرام با ذخیره‌سازی پیام در سمت سرور و تحویل بلادرنگ. ارائه خدمات به کاربران سازمانی با زیرساخت ارتباطی امن و قابل اعتماد برای عملیات روزانه.">Internal messaging platform similar to Telegram with server-side message persistence and real-time delivery. Serving organizational users with secure, reliable communication infrastructure for daily operations.</p>
+                    <div class="project-header">
+                        <div class="title-row">
+                            <h3 data-en="Real-Time Chat Application for Government Organization" data-fa="پلتفرم پیام‌رسان سازمانی بلادرنگ (بخش دولتی)">Real-Time Chat Application for Government Organization</h3>
+                            <span class="status-badge"><span class="pulse-dot"></span><span data-en="Active" data-fa="فعال">Active</span></span>
+                        </div>
+                        <span class="duration"><i class="far fa-calendar-alt"></i> <span data-en="2024 – Present" data-fa="۱۴۰۳ – اکنون">2024 – Present</span></span>
+                    </div>
+                    <p class="project-tech"><i class="fas fa-tags"></i> <span data-en="Kotlin, Spring Boot, RabbitMQ, Redis, MinIO, Docker, Real-time Messaging" data-fa="Kotlin، Spring Boot، RabbitMQ، Redis، MinIO، Docker، پیام‌رسانی بلادرنگ">Kotlin, Spring Boot, RabbitMQ, Redis, MinIO, Docker, Real-time Messaging</span></p>
+                    <ul class="job-details project-bullets">
+                        <li><i class="fas fa-check-circle"></i> <span data-en="Owned end-to-end backend architecture, technical decision-making, implementation, and release/versioning governance; led the full migration from Spark Framework to Spring Boot (Kotlin) for high concurrency and long-term maintainability." data-fa="مالکیت کامل معماری بک‌اند، تصمیم‌گیری فنی، پیاده‌سازی، انتشار و نسخه‌گذاری (Versioning)؛ رهبری بازطراحی و مهاجرت کامل هسته پیام‌رسان از Spark Framework به Spring Boot (Kotlin) برای مدیریت همزمانی بالا و پایداری عملیاتی.">Owned end-to-end backend architecture, technical decision-making, implementation, and release/versioning governance; led the full migration from Spark Framework to Spring Boot (Kotlin) for high concurrency and long-term maintainability.</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span data-en="Built a resilient real-time delivery pipeline using RabbitMQ for guaranteed async message brokering, Redis for sub-millisecond caching and live presence tracking, and MinIO (S3 object storage) for secure organizational file sharing." data-fa="پیاده‌سازی زیرساخت بلادرنگ و مقاوم با RabbitMQ برای تضمین تحویل پیام‌ها، Redis برای کش کم‌تأخیر و رصد وضعیت آنلاین کاربران، و MinIO (ذخیره‌سازی S3) برای مدیریت امن فایل‌ها و رسانه‌های سازمانی.">Built a resilient real-time delivery pipeline using RabbitMQ for guaranteed async message brokering, Redis for sub-millisecond caching and live presence tracking, and MinIO (S3 object storage) for secure organizational file sharing.</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span data-en="Containerized the platform with Docker and delivered enterprise governance features including an administrative &amp; analytics dashboard, operational metrics, and persistent server-side chat history." data-fa="کانتینری‌سازی کامل سرویس‌ها با Docker و توسعه قابلیت‌های مدیریتی و سازمانی شامل داشبورد مدیریتی و تحلیلی، گزارش‌های عملیاتی و آرشیو پایدار پیام‌ها در سمت سرور.">Containerized the platform with Docker and delivered enterprise governance features including an administrative &amp; analytics dashboard, operational metrics, and persistent server-side chat history.</span></li>
+                    </ul>
+                    <div class="inline-tags">
+                        <span class="inline-tag">Kotlin</span>
+                        <span class="inline-tag">Spring Boot</span>
+                        <span class="inline-tag">RabbitMQ</span>
+                        <span class="inline-tag">Redis</span>
+                        <span class="inline-tag">MinIO (S3)</span>
+                        <span class="inline-tag">Docker</span>
+                        <span class="inline-tag">Admin Dashboard</span>
+                    </div>
                 </div>
             </div>
 
-            <div class="project-card">
-                <div class="project-icon"><i class="fas fa-print"></i></div>
-                <div class="project-info">
-                    <h3 data-en="Print Shop Management System" data-fa="سیستم مدیریت چاپخانه">Print Shop Management System</h3>
-                    <p class="project-tech"><i class="fas fa-calendar"></i> <span data-en="2020" data-fa="۱۳۹۹">2020</span> | <i class="fas fa-tags"></i> Spring Boot | 2SlinkSoft GmbH (Germany)</p>
-                    <p data-en="Order processing and workflow management platform for printing operations with production tracking and customer management." data-fa="پلتفرم پردازش سفارش و مدیریت گردش‌کار برای عملیات چاپ با ردیابی تولید و مدیریت مشتری.">Order processing and workflow management platform for printing operations with production tracking and customer management.</p>
+            <div class="past-projects-grid">
+                <div class="project-card">
+                    <div class="project-icon"><i class="fas fa-print"></i></div>
+                    <div class="project-info">
+                        <div class="project-header">
+                            <h3 data-en="Print Shop Management System" data-fa="سیستم مدیریت چاپخانه">Print Shop Management System</h3>
+                            <span class="duration muted"><i class="far fa-calendar-alt"></i> <span data-en="2020" data-fa="۱۳۹۹">2020</span></span>
+                        </div>
+                        <p class="project-tech"><i class="fas fa-tags"></i> <span dir="ltr">Spring Boot | 2SlinkSoft GmbH (Germany)</span></p>
+                        <p class="project-desc" data-en="Order processing and workflow management platform for printing operations with production tracking and customer management." data-fa="پلتفرم پردازش سفارش و مدیریت گردش‌کار برای عملیات چاپ با ردیابی تولید و مدیریت مشتری.">Order processing and workflow management platform for printing operations with production tracking and customer management.</p>
+                    </div>
                 </div>
-            </div>
 
-            <div class="project-card">
-                <div class="project-icon"><i class="fas fa-home"></i></div>
-                <div class="project-info">
-                    <h3 data-en="Real Estate Management Platform" data-fa="پلتفرم مدیریت املاک">Real Estate Management Platform</h3>
-                    <p class="project-tech"><i class="fas fa-calendar"></i> <span data-en="2019" data-fa="۱۳۹۸">2019</span> | <i class="fas fa-tags"></i> Java EE, Spring, REST (Jersey) | 2SlinkSoft GmbH (Germany)</p>
-                    <p data-en="Property rental and sales management system with comprehensive transaction handling and listing management for real estate operations." data-fa="سیستم مدیریت اجاره و فروش املاک با مدیریت جامع تراکنش‌ها و لیست‌گذاری برای عملیات املاک.">Property rental and sales management system with comprehensive transaction handling and listing management for real estate operations.</p>
+                <div class="project-card">
+                    <div class="project-icon"><i class="fas fa-home"></i></div>
+                    <div class="project-info">
+                        <div class="project-header">
+                            <h3 data-en="Real Estate Management Platform" data-fa="پلتفرم مدیریت املاک">Real Estate Management Platform</h3>
+                            <span class="duration muted"><i class="far fa-calendar-alt"></i> <span data-en="2019" data-fa="۱۳۹۸">2019</span></span>
+                        </div>
+                        <p class="project-tech"><i class="fas fa-tags"></i> <span dir="ltr">Java EE, Spring, REST (Jersey) | 2SlinkSoft GmbH (Germany)</span></p>
+                        <p class="project-desc" data-en="Property rental and sales management system with comprehensive transaction handling and listing management for real estate operations." data-fa="سیستم مدیریت اجاره و فروش املاک با مدیریت جامع تراکنش‌ها و لیست‌گذاری برای عملیات املاک.">Property rental and sales management system with comprehensive transaction handling and listing management for real estate operations.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
         <section class="section">
-            <h2 class="section-title"><i class="fas fa-chalkboard-teacher"></i> <span data-en="Teaching Experience" data-fa="تجربه تدریس">Teaching Experience</span></h2>
+            <h2 class="section-title"><i class="fas fa-chalkboard-teacher"></i> <span data-en="Technical Mentorship &amp; Training" data-fa="منتورینگ و آموزش فنی">Technical Mentorship &amp; Training</span></h2>
 
             <div class="teaching-card">
                 <div class="teaching-header">
                     <div>
-                        <h3><i class="fas fa-graduation-cap"></i> <span data-en="Java Programming Instructor" data-fa="مدرس برنامه‌نویسی جاوا">Java Programming Instructor</span></h3>
-                        <p class="teaching-location" data-en="Private Classes, Institutes & Remote Sessions" data-fa="کلاس‌های خصوصی، آموزشگاه‌ها و جلسات ریموت">Private Classes, Institutes & Remote Sessions</p>
+                        <h3><i class="fas fa-graduation-cap"></i> <span data-en="Java &amp; Backend Engineering Mentor / Instructor" data-fa="منتور و مدرس مهندسی بک‌اند و جاوا">Java &amp; Backend Engineering Mentor / Instructor</span></h3>
+                        <p class="teaching-location" data-en="Private Classes, Institutes &amp; Remote Mentorship" data-fa="منتورینگ ریموت، کلاس‌های تخصصی و آموزشگاه‌ها">Private Classes, Institutes &amp; Remote Mentorship</p>
                     </div>
-                    <span class="duration"><i class="far fa-calendar-alt"></i> <span data-en="2019 – Present (Part-time)" data-fa="۱۳۹۸ – اکنون (پاره‌وقت)">2019 – Present (Part-time)</span></span>
+                    <span class="duration subtle-active"><i class="far fa-calendar-alt"></i> <span data-en="2019 – Present (Part-time)" data-fa="۱۳۹۸ – اکنون (پاره‌وقت)">2019 – Present (Part-time)</span></span>
                 </div>
                 <div class="teaching-content">
-                    <p data-en="Providing comprehensive Java education to diverse student groups with varying skill levels and professional backgrounds. Teaching methodology focuses on practical, hands-on approach combining theory with real-world applications." data-fa="ارائه آموزش جامع جاوا به گروه‌های متنوع دانشجویی با سطوح مهارتی و پیشینه حرفه‌ای متفاوت. روش تدریس بر رویکرد عملی و کاربردی با ترکیب تئوری و کاربردهای واقعی تمرکز دارد.">Providing comprehensive Java education to diverse student groups with varying skill levels and professional backgrounds. Teaching methodology focuses on practical, hands-on approach combining theory with real-world applications.</p>
+                    <p class="teaching-intro" data-en="Mentoring developers on clean Java &amp; Spring architecture, production best practices, and problem-solving." data-fa="منتورینگ و توانمندسازی توسعه‌دهندگان در معماری تمیز جاوا و اسپرینگ، استانداردهای کدنویسی و حل مسائل عملیاتی.">Mentoring developers on clean Java &amp; Spring architecture, production best practices, and problem-solving.</p>
                     <ul class="teaching-topics">
-                        <li><i class="fas fa-check"></i> <strong data-en="Core Java Programming:" data-fa="برنامه‌نویسی اصول جاوا:">Core Java Programming:</strong> <span data-en="OOP principles, data structures, collections framework, exception handling" data-fa="اصول OOP، ساختمان داده، فریم‌ورک کالکشن، مدیریت استثناء">OOP principles, data structures, collections framework, exception handling</span></li>
-                        <li><i class="fas fa-check"></i> <strong data-en="Database Integration:" data-fa="یکپارچه‌سازی پایگاه‌داده:">Database Integration:</strong> <span data-en="JDBC, JPA/Hibernate, SQL optimization, transaction management" data-fa="JDBC، JPA/Hibernate، بهینه‌سازی SQL، مدیریت تراکنش">JDBC, JPA/Hibernate, SQL optimization, transaction management</span></li>
-                        <li><i class="fas fa-check"></i> <strong data-en="Network Programming:" data-fa="برنامه‌نویسی شبکه:">Network Programming:</strong> <span data-en="Socket programming, REST APIs, HTTP protocols" data-fa="برنامه‌نویسی سوکت، REST API، پروتکل‌های HTTP">Socket programming, REST APIs, HTTP protocols</span></li>
-                        <li><i class="fas fa-check"></i> <strong data-en="Linux Environment:" data-fa="محیط لینوکس:">Linux Environment:</strong> <span data-en="Command-line tools, shell scripting, server deployment basics" data-fa="ابزار خط فرمان، اسکریپت‌نویسی شل، اصول استقرار سرور">Command-line tools, shell scripting, server deployment basics</span></li>
-                        <li><i class="fas fa-check"></i> <strong data-en="Spring Framework:" data-fa="فریم‌ورک اسپرینگ:">Spring Framework:</strong> <span data-en="Spring Boot fundamentals, dependency injection, Spring MVC" data-fa="مبانی Spring Boot، تزریق وابستگی، Spring MVC">Spring Boot fundamentals, dependency injection, Spring MVC</span></li>
+                        <li><i class="fas fa-check"></i> <strong data-en="Core Java:" data-fa="اصول جاوا:">Core Java:</strong> <span data-en="OOP, data structures, collections, concurrency" data-fa="OOP، ساختمان داده، کالکشن‌ها و همزمانی">OOP, data structures, collections, concurrency</span></li>
+                        <li><i class="fas fa-check"></i> <strong data-en="Databases:" data-fa="پایگاه‌داده:">Databases:</strong> <span data-en="JDBC, JPA/Hibernate, SQL tuning &amp; transactions" data-fa="JDBC، JPA/Hibernate، بهینه‌سازی SQL و تراکنش‌ها">JDBC, JPA/Hibernate, SQL tuning &amp; transactions</span></li>
+                        <li><i class="fas fa-check"></i> <strong data-en="Spring Ecosystem:" data-fa="اکوسیستم اسپرینگ:">Spring Ecosystem:</strong> <span data-en="Spring Boot, DI, Spring MVC &amp; REST APIs" data-fa="Spring Boot، تزریق وابستگی، Spring MVC و REST API">Spring Boot, DI, Spring MVC &amp; REST APIs</span></li>
+                        <li><i class="fas fa-check"></i> <strong data-en="Linux &amp; Networking:" data-fa="لینوکس و شبکه:">Linux &amp; Networking:</strong> <span data-en="Socket programming, HTTP, shell &amp; server setup" data-fa="برنامه‌نویسی سوکت، HTTP، شل اسکریپت و سرور">Socket programming, HTTP, shell &amp; server setup</span></li>
                     </ul>
-                    <p class="teaching-note"><i class="fas fa-info-circle"></i> <span data-en="Currently maintaining teaching activities on a limited basis while focusing primarily on professional development work. Available for specialized training sessions and mentorship programs." data-fa="در حال حاضر فعالیت‌های تدریس را به صورت محدود حفظ کرده و عمدتاً بر کار توسعه حرفه‌ای تمرکز دارم. برای جلسات آموزشی تخصصی و برنامه‌های مربیگری در دسترس هستم.">Currently maintaining teaching activities on a limited basis while focusing primarily on professional development work. Available for specialized training sessions and mentorship programs.</span></p>
                 </div>
             </div>
         </section>
@@ -268,20 +341,22 @@
         <section class="section">
             <h2 class="section-title"><i class="fas fa-university"></i> <span data-en="Education" data-fa="تحصیلات">Education</span></h2>
 
-            <div class="edu-item">
-                <div class="edu-icon"><i class="fas fa-laptop-code"></i></div>
-                <div>
-                    <h3 data-en="Software Engineering" data-fa="مهندسی نرم‌افزار">Software Engineering</h3>
-                    <p class="edu-detail" data-en="Non-profit University (Remote) | Currently Enrolled" data-fa="دانشگاه غیرانتفاعی (ریموت) | در حال تحصیل">Non-profit University (Remote) | Currently Enrolled</p>
+            <div class="edu-grid">
+                <div class="edu-item">
+                    <div class="edu-icon"><i class="fas fa-laptop-code"></i></div>
+                    <div>
+                        <h3 data-en="Computer Engineering (Software)" data-fa="مهندسی کامپیوتر (نرم‌افزار)">Computer Engineering (Software)</h3>
+                        <p class="edu-detail" data-en="University Distance Learning Program (Remote) | Currently Enrolled" data-fa="دانشگاه (تحصیل از راه دور / غیرحضوری) | در حال تحصیل">University Distance Learning Program (Remote) | Currently Enrolled</p>
+                    </div>
                 </div>
-            </div>
 
-            <div class="edu-item">
-                <div class="edu-icon"><i class="fas fa-microchip"></i></div>
-                <div>
-                    <h3 data-en="Electronic Engineering" data-fa="مهندسی الکترونیک">Electronic Engineering</h3>
-                    <p class="edu-detail" data-en="Azad Tehran University | 2015 – 2020" data-fa="دانشگاه آزاد تهران | ۱۳۹۴ – ۱۳۹۹">Azad Tehran University | 2015 – 2020</p>
-                    <p class="edu-description" data-en="Specialized in designing electronic circuits, devices, microprocessors, and microcontrollers" data-fa="تخصص در طراحی مدارهای الکترونیکی، دستگاه‌ها، میکروپروسسورها و میکروکنترلرها">Specialized in designing electronic circuits, devices, microprocessors, and microcontrollers</p>
+                <div class="edu-item">
+                    <div class="edu-icon"><i class="fas fa-microchip"></i></div>
+                    <div>
+                        <h3 data-en="Electronic Engineering" data-fa="مهندسی الکترونیک">Electronic Engineering</h3>
+                        <p class="edu-detail" data-en="Azad Tehran University | 2015 – 2020" data-fa="دانشگاه آزاد تهران | ۱۳۹۴ – ۱۳۹۹">Azad Tehran University | 2015 – 2020</p>
+                        <p class="edu-description" data-en="Specialized in electronic circuits, microprocessors, and microcontrollers" data-fa="تخصص در طراحی مدارهای الکترونیکی، میکروپروسسورها و میکروکنترلرها">Specialized in electronic circuits, microprocessors, and microcontrollers</p>
+                    </div>
                 </div>
             </div>
         </section>
