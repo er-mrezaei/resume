@@ -1,0 +1,104 @@
+name: Build 1-Page Resume PDFs
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '**.pdf'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install puppeteer-core and pdf-lib
+        run: npm install --no-save puppeteer-core pdf-lib
+
+      - name: Render EN & FA 1-page PDFs
+        run: |
+          python3 -m http.server 8765 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
+
+          for i in $(seq 1 20); do
+            if curl -sSf http://127.0.0.1:8765/ >/dev/null; then
+              break
+            fi
+            sleep 0.5
+          done
+
+          node << 'EOF'
+          const fs = require('fs');
+          const puppeteer = require('puppeteer-core');
+          const { PDFDocument } = require('pdf-lib');
+
+          (async () => {
+            const browser = await puppeteer.launch({
+              executablePath: '/usr/bin/google-chrome',
+              headless: true,
+              args: ['--no-sandbox', '--disable-setuid-sandbox']
+            });
+
+            const targets = [
+              { url: 'http://127.0.0.1:8765/', file: 'Mohsen-Rezaei-Resume-EN.pdf', label: 'EN' },
+              { url: 'http://127.0.0.1:8765/?lang=fa', file: 'Mohsen-Rezaei-Resume-FA.pdf', label: 'FA' }
+            ];
+
+            for (const target of targets) {
+              const page = await browser.newPage();
+              await page.goto(target.url, { waitUntil: 'networkidle0', timeout: 30000 });
+              await page.evaluate(() => document.fonts.ready);
+              await page.emulateMediaType('print');
+
+              await page.pdf({
+                path: target.file,
+                printBackground: true,
+                preferCSSPageSize: true
+              });
+
+              const pdfBytes = fs.readFileSync(target.file);
+              const pdfDoc = await PDFDocument.load(pdfBytes);
+              const pageCount = pdfDoc.getPageCount();
+              console.log(`${target.label} (${target.file}): ${pageCount} page(s)`);
+              if (pageCount !== 1) {
+                console.warn(`Warning: ${target.file} rendered as ${pageCount} pages instead of 1.`);
+              }
+              await page.close();
+            }
+
+            await browser.close();
+          })();
+          EOF
+          rm -rf node_modules
+
+      - name: Upload PDF Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: resume-pdfs
+          path: |
+            Mohsen-Rezaei-Resume-EN.pdf
+            Mohsen-Rezaei-Resume-FA.pdf
+
+      - name: Commit generated PDFs if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Mohsen-Rezaei-Resume-EN.pdf Mohsen-Rezaei-Resume-FA.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update generated PDFs [skip ci]"
+            git push
+          else
+            echo "No PDF changes to commit."
+          fi

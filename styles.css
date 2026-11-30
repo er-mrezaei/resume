@@ -1450,3 +1450,130 @@ body.rtl .project-card.is-current {
         align-items: flex-start;
     }
 }
+
+/* Lightweight Entrance & Reading Hover Micro-Interactions (Screen Only) */
+@media screen {
+    @keyframes fadeSlideUp {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes subtlePulse {
+        0%, 100% {
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+        }
+        50% {
+            box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.08);
+        }
+    }
+
+    .container {
+        animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .main-content .section {
+        animation: fadeSlideUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .main-content .section:nth-child(1) { animation-delay: 0.06s; }
+    .main-content .section:nth-child(2) { animation-delay: 0.12s; }
+    .main-content .section:nth-child(3) { animation-delay: 0.18s; }
+    .main-content .section:nth-child(4) { animation-delay: 0.24s; }
+    .main-content .section:nth-child(5) { animation-delay: 0.30s; }
+
+    .pulse-dot {
+        animation: subtlePulse 2.4s ease-in-out infinite;
+    }
+
+    .summary-text,
+    .timeline-content,
+    .subproject-block,
+    .project-card,
+    .teaching-card,
+    .edu-item {
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                    box-shadow 0.22s ease,
+                    background-color 0.22s ease,
+                    border-color 0.22s ease;
+    }
+
+    .timeline-marker {
+        transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .competency-item,
+    .tag,
+    .inline-tag {
+        transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    /* Gentle Reading Highlight on Hover */
+    .summary-text:hover,
+    .timeline-content:hover,
+    .project-card:hover,
+    .teaching-card:hover,
+    .edu-item:hover {
+        transform: translateY(-2px);
+        background-color: #ffffff;
+        box-shadow: 0 8px 22px rgba(37, 99, 235, 0.08);
+    }
+
+    .timeline-item.is-current .timeline-content:hover,
+    .project-card.is-current:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(5, 150, 105, 0.13);
+    }
+
+    .subproject-block:hover {
+        transform: translateY(-1px);
+        background-color: #ffffff;
+        border-color: rgba(5, 150, 105, 0.42);
+        box-shadow: 0 4px 12px rgba(5, 150, 105, 0.08);
+    }
+
+    .timeline-item:hover .timeline-marker {
+        transform: scale(1.22);
+    }
+
+    .competency-item:hover {
+        transform: translateX(3px);
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(96, 165, 250, 0.45);
+    }
+
+    body.rtl .competency-item:hover {
+        transform: translateX(-3px);
+    }
+
+    .tag:hover {
+        transform: translateY(-1px);
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(96, 165, 250, 0.45);
+    }
+
+    .tag.db-tag:hover {
+        background: rgba(16, 185, 129, 0.18);
+        border-color: rgba(52, 211, 153, 0.5);
+    }
+
+    .inline-tag:hover {
+        transform: translateY(-1px);
+        background: #d1fae5;
+        border-color: #6ee7b7;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
