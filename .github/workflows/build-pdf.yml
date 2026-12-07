@@ -73,7 +73,7 @@ jobs:
               const pageCount = pdfDoc.getPageCount();
               console.log(`${target.label} (${target.file}): ${pageCount} page(s)`);
               if (pageCount !== 1) {
-                console.warn(`Warning: ${target.file} rendered as ${pageCount} pages instead of 1.`);
+                throw new Error(`${target.file} rendered as ${pageCount} pages instead of 1.`);
               }
               await page.close();
             }
