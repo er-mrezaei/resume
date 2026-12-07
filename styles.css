@@ -607,6 +607,54 @@ body.rtl .section-title::after {
     border-color: var(--current-border);
 }
 
+.gov-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--accent-soft);
+    color: #1e40af;
+    border: 1px solid var(--accent-border);
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+}
+
+.gov-badge i {
+    font-size: 10px;
+}
+
+.project-card.compact-past-card {
+    padding: 11px 15px;
+    background: #fcfcfd;
+    border-color: #e2e8f0;
+    border-left-color: #94a3b8;
+    opacity: 0.94;
+}
+
+body.rtl .project-card.compact-past-card {
+    border-left-color: #e2e8f0;
+    border-right-color: #94a3b8;
+}
+
+.project-card.compact-past-card .project-icon {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, #475569, #64748b);
+}
+
+.project-card.compact-past-card .project-icon i {
+    font-size: 15px;
+}
+
+.project-card.compact-past-card h3 {
+    font-size: 13.5px;
+}
+
+.project-card.compact-past-card .project-desc {
+    font-size: 12px;
+}
+
 .job-details {
     list-style: none;
     margin-top: 6px;
@@ -1209,9 +1257,35 @@ body.rtl .project-card.is-current {
         font-size: 11.2px;
     }
 
-    .status-badge {
+    .status-badge,
+    .gov-badge {
         font-size: 8px;
         padding: 1px 6px;
+    }
+
+    .gov-badge i {
+        font-size: 7.5px;
+    }
+
+    .project-card.compact-past-card {
+        padding: 6px 10px;
+    }
+
+    .project-card.compact-past-card .project-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .project-card.compact-past-card .project-icon i {
+        font-size: 11px;
+    }
+
+    .project-card.compact-past-card h3 {
+        font-size: 10.2px;
+    }
+
+    .project-card.compact-past-card .project-desc {
+        font-size: 8.5px;
     }
 
     .pulse-dot {
